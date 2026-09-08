@@ -8,3 +8,11 @@ New sites mount storage after installation. Existing sites mount storage before 
 Browser storage can be cleared or evicted. Checkpoints in the same browser are not external backups. Download or explicitly back up anything important. Recess does not automatically upload or synchronize sites.
 
 OpenStation's desktop file storage must be configured as private on the host, including its documented nginx deny rule where applicable. Recess uses the existing authenticated upload/download API; it does not put snapshots in the Media Library.
+
+## Instant sessions and safety status
+
+Instant sessions use `https://playground.wordpress.net/remote.html` with its matching client and do not use OPFS or require the Recess storage companion. This is an explicit quick-start dependency on the public Playground service, not a pinned first-party mirror. The UI labels these sessions temporary. Their manually saved and automatic checkpoints still use the OpenStation-origin IndexedDB catalog.
+
+Automatic checkpoints are retained until explicitly deleted. They are created before Recess-controlled package installation and checkpoint restoration, and a failed checkpoint prevents the operation. Nothing automatically uploads these checkpoints.
+
+The safety strip shows browser save status and the last successful OpenStation backup. Browser ZIP downloads are recorded as requests, not verified external backups: the browser cannot prove the user retained the downloaded file. Package-only exports do not count as site backups.

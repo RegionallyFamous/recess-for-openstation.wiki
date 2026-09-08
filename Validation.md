@@ -5,7 +5,7 @@ Validated locally against the existing OpenStation Studio installation at `http:
 ## Automated checks
 
 - TypeScript: passed.
-- Unit tests: 10 passed, covering Blueprint schema validation, sandbox paths, account catalog isolation, checkpoint deletion, writer locks, missing-data recovery, failed flush handling, existing-site startup, delayed initial mounting, and explicit temporary fallback.
+- Unit tests: 13 passed, covering Blueprint schema validation, sandbox paths, account catalog isolation, checkpoint deletion, writer locks, missing-data recovery, failed flush handling, existing-site startup, delayed initial mounting, explicit temporary fallback, hosted instant-session behavior, package classification, and installable package export boundaries.
 - PHP syntax: passed.
 - Formatting and production build: passed.
 - npm dependency audit: no reported vulnerabilities at packaging time.
@@ -46,3 +46,19 @@ WebKit's private context cannot obtain an OPFS directory, including at top level
 Run `npm run check` for source checks. Start the local Studio site and `npm run runtime:serve`, then run `npm run test:browser`. The browser tests obtain short-lived cookies through the local Studio CLI. Browser profiles, cookies, traces, exported sites, and screenshots are excluded from Git.
 
 `scripts/smoke.mjs` creates a preview and a temporary browser auth-state file. `scripts/import-smoke.mjs` and `scripts/temporary-smoke.mjs` use that state for focused import and temporary-mode checks.
+
+## Version 0.2.0 acceptance
+
+The saved-site regression and native package workflow were exercised in Chromium, Firefox, and WebKit with persistent profiles. The native workflow uploads a real plugin ZIP to OpenStation, invokes the registered **Try in Recess** opener, verifies activation, restores the automatic checkpoint, exports the package, and installs that exported ZIP into the restored site.
+
+Additional Chromium checks cover:
+
+- A simulated full checkpoint store prevents package activation.
+- Instant startup against the actual public WordPress Playground service, saving an instant-session checkpoint, ending the session, and recovering its database changes.
+- Exporting the block-theme starter and installing that ZIP through the **Try a theme** starting card, with sample content and the expected active theme.
+- Connection preflight and hidden advanced options.
+- Backup status after a confirmed OpenStation upload.
+
+The public-service and theme-specific scenarios run once in Chromium; their duplicate Firefox/WebKit cases are intentionally skipped. The WebKit reload test explicitly waits for the native app to mount after refreshing the host page before selecting the saved site.
+
+Package ZIPs retain their installable root. A package-only export is not a full-site backup and does not include Site Editor changes stored in the database.

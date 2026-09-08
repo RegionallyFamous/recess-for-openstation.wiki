@@ -14,3 +14,5 @@ Clone `https://github.com/regionallyfamous/recess-for-openstation.git`, then run
 AI building, live-site cloning/staging, deployment to hosting, automatic synchronization, and collaborative editing are outside this release.
 
 See [validation notes](Validation) for the tested workflows and deployment boundaries.
+
+`src/connection.ts` owns runtime preflight and the hosted instant-session choice. `src/packages.ts` validates package ZIPs, enumerates installed WordPress packages, and exports installable archives with their root directory.
